@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Örnek Rezidans · DCMPR demo</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="brand"><strong>Örnek Rezidans</strong><span>DCMPR tanıtım demosu</span></div>
+  <nav aria-label="Bölümler">
+    <button data-go="building" class="on">Bina</button>
+    <button data-go="plan">Daire planı</button>
+    <button data-go="tour">360° Gez</button>
+  </nav>
+  <a class="cta" href="https://wa.me/905514880242?text=Merhaba%2C%203D%20proje%20tan%C4%B1t%C4%B1m%20sitesi%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener">Bilgi al</a>
+</header>
+
+<main>
+  <section id="building" class="view on" aria-label="Bina">
+    <div id="tower">
+      <div class="tstage">
+        <canvas class="sky" aria-hidden="true"></canvas>
+        <div class="tcanvas">
+          <img class="day" alt="Seçili blok, gündüz">
+          <img class="night" alt="">
+          <div class="cars" aria-hidden="true"></div>
+          <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg>
+        </div>
+        <div class="intro">
+          <h1>Denize bakan<br>yeni hayat</h1>
+          <p>2 blok · 10 kat · 80 daire · <span id="free-count"></span></p>
+          <p class="scrollcue">Aşağı kaydır, katını seç <span>↓</span></p>
+        </div>
+        <div class="switch" role="group" aria-label="Günün saati">
+          <button data-time="day" class="on">Gündüz</button><button data-time="night">Gece</button>
+        </div>
+        <div class="rail" aria-label="Katlar"></div>
+        <div class="tpanel">
+          <div class="tblocks"></div>
+          <h2 id="t-title"></h2>
+          <p id="t-free"></p>
+          <ul id="t-units"></ul>
+          <p class="pick">Daireye dokun, içine gir.</p>
+        </div>
+        <p class="note">Temsilî demodur; gerçek proje veya satış teklifi değildir. Daire numaraları ve durumları örnektir.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="plan" class="view" aria-label="Daire planı">
+    <div id="typebar" class="bar"></div>
+    <div class="planwrap">
+      <div class="stage plan">
+        <img id="plan-img" alt="Dairenin kuş bakışı 3D planı">
+        <svg id="rooms-svg" viewBox="0 0 100 100" preserveAspectRatio="none"></svg>
+      </div>
+      <aside>
+        <h2 id="flat-title"></h2>
+        <p id="flat-status"></p>
+        <ul id="room-list"></ul>
+        <p class="total">Toplam yaklaşık <b id="total"></b> m²</p>
+      </aside>
+    </div>
+  </section>
+
+  <section id="tour" class="view" aria-label="360 derece gezinti">
+    <div class="stage">
+      <canvas id="pano" tabindex="0" aria-label="360 derece oda görünümü. Sürükleyerek veya ok tuşlarıyla etrafa bakın."></canvas>
+      <canvas id="dust" aria-hidden="true"></canvas>
+      <div id="spots"></div>
+      <div class="caption"><p id="unit-name"></p><h2 id="room-name"></h2><p id="room-area"></p></div>
+      <p class="hint">Sürükleyip etrafa bak · kapıdaki etikete dokunup yan odaya geç</p>
+      <button id="fullscreen" class="full">Tam ekran</button>
+      <p id="pano-error" role="alert"></p>
+      <div id="roombar" class="bar"></div>
+    </div>
+  </section>
+</main>
+
+<script src="assets/data.js"></script>
+<script src="pano.js"></script>
+<script src="fx.js"></script>
+<script src="tower.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

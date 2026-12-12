@@ -1,0 +1,125 @@
+:root{--ink:#f5f2ec;--mute:#b9b4aa;--accent:#c9a878;--glass:rgba(24,24,26,.84);--line:rgba(255,255,255,.18);--ok:#9fbf94;--wait:#d8b56a;--sold:#c28478;--head:66px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#171719;color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh}
+[hidden]{display:none!important}
+header{position:fixed;left:0;right:0;top:0;z-index:20;display:flex;align-items:center;gap:14px;min-height:var(--head);padding:10px 20px;background:linear-gradient(rgba(14,14,16,.72),rgba(14,14,16,0))}
+.brand{display:flex;flex-direction:column;margin-right:auto;line-height:1.2;text-shadow:0 1px 8px rgba(0,0,0,.6)}
+.brand strong{font:700 21px Georgia,serif}
+.brand span{color:var(--mute);font-size:12px}
+button{font:inherit;cursor:pointer;background:var(--glass);color:var(--ink);border:1px solid var(--line);border-radius:99px;padding:8px 16px;transition:transform .2s,border-color .2s,background .2s}
+button:hover{border-color:var(--accent);transform:translateY(-1px)}
+button.on{background:var(--ink);border-color:var(--ink);color:#19191b;font-weight:600}
+button:focus-visible,a:focus-visible,canvas:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+nav{display:flex;gap:6px;flex-wrap:wrap}
+.cta{color:#19191b;background:var(--accent);text-decoration:none;font-weight:600;border-radius:99px;padding:9px 20px}
+.view{display:none}
+.view.on{display:block;animation:appear .6s ease}
+@keyframes appear{from{opacity:0}to{opacity:1}}
+ul{list-style:none}
+
+/* bina: kaydırdıkça kat kat in */
+#tower{height:620vh;position:relative}
+.tstage{position:sticky;top:0;height:100vh;height:100dvh;overflow:hidden;background:linear-gradient(#4f74a3 0,#7d9bbd 35%,#aebccb 55%,#d9d2c6 75%,#e6d3b6 100%);background-size:100% 190%}
+.night .tstage{background-image:linear-gradient(#0a0f1c 0,#141d33 45%,#283248 75%,#45444e 100%)}
+.sky{position:absolute;inset:0;width:100%;height:100%}
+.tcanvas{position:absolute;left:0;top:0;will-change:transform}
+.tcanvas img,.tcanvas svg,.cars{position:absolute;inset:0;width:100%;height:100%}
+.tcanvas .night{opacity:0;transition:opacity .9s ease}
+.night .tcanvas .night{opacity:1}
+.cars{pointer-events:none;overflow:hidden}
+.car{position:absolute}
+.car img{position:absolute;inset:0;width:100%;height:100%}
+.night .car .day{opacity:0}
+.tcanvas svg polygon{fill:rgba(12,12,14,.34);stroke:transparent;vector-effect:non-scaling-stroke;cursor:pointer;transition:fill .35s}
+.tcanvas svg polygon:hover{fill:rgba(12,12,14,.1)}
+.tcanvas svg polygon.hot{fill:rgba(255,240,215,.05);stroke:#fff;stroke-width:4px;animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{50%{fill:rgba(255,240,215,.22)}}
+.intro{position:absolute;left:84px;top:calc(var(--head) + 3vh);z-index:3;pointer-events:none;text-shadow:0 3px 22px rgba(8,10,14,.75)}
+.intro h1{font:400 clamp(30px,4.6vw,68px)/1.02 Georgia,serif}
+.intro p{font-size:16px;margin-top:8px}
+.scrollcue{color:var(--ink);font-weight:600}
+.scrollcue span{display:inline-block;animation:bob 1.3s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(9px)}}
+.switch{position:absolute;right:18px;top:calc(var(--head) + 6px);display:flex;gap:4px;z-index:4}
+.rail{position:absolute;left:14px;bottom:28px;display:flex;flex-direction:column;gap:5px;z-index:4}
+.rail button{width:38px;height:38px;padding:0}
+.rail button.on{transform:scale(1.22)}
+.tpanel{position:absolute;right:18px;bottom:28px;width:min(350px,32%);background:var(--glass);border:1px solid var(--line);border-radius:22px;padding:18px;backdrop-filter:blur(10px);z-index:4}
+.tblocks{display:flex;gap:6px;margin-bottom:10px}
+.tpanel h2{font:400 28px Georgia,serif}
+#t-free{color:var(--ok);font-weight:700;margin-bottom:10px}
+#t-units{display:grid;gap:8px}
+#t-units li{animation:rise .45s ease backwards}
+@keyframes rise{from{opacity:0;transform:translateX(30px)}}
+.unit{width:100%;display:grid;grid-template-columns:1fr auto;gap:0 10px;text-align:left;border-radius:14px;padding:9px 14px;background:rgba(255,255,255,.09);border-left:5px solid var(--ok)}
+.unit strong{font:400 23px Georgia,serif;grid-column:1}
+.unit .side{grid-column:1;color:var(--mute);font-size:13px}
+.unit .badge{grid-column:2;grid-row:1;font-size:12px;font-weight:700;color:var(--ok)}
+.unit.opsiyon{border-left-color:var(--wait)}.unit.opsiyon .badge{color:var(--wait)}
+.unit.satildi{border-left-color:var(--sold)}.unit.satildi .badge{color:var(--sold)}
+.pick{color:var(--mute);font-size:12px;margin-top:10px}
+.note{position:absolute;left:0;right:0;bottom:5px;text-align:center;font-size:11px;color:#fff;text-shadow:0 1px 4px #000;pointer-events:none;z-index:3}
+
+/* daire planı */
+#plan{min-height:100vh;padding:calc(var(--head) + 6px) 24px 24px}
+.bar{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+#typebar{margin-bottom:12px}
+.planwrap{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:18px;align-items:start}
+.stage{position:relative;overflow:hidden}
+.stage.plan{width:min(100%,calc((100vh - var(--head) - 100px)*4/3));aspect-ratio:4/3;justify-self:center;border-radius:20px;box-shadow:0 24px 60px rgba(0,0,0,.5);transition:transform .25s ease-out}
+.stage.plan img,.stage.plan svg{position:absolute;inset:0;width:100%;height:100%}
+#rooms-svg polygon{fill:rgba(201,168,120,0);stroke:transparent;vector-effect:non-scaling-stroke;cursor:pointer;outline:none;transition:fill .2s}
+#rooms-svg polygon:hover,#rooms-svg polygon:focus,#rooms-svg polygon.hot{fill:rgba(201,168,120,.36);stroke:#fff;stroke-width:3px}
+aside{align-self:stretch;background:var(--glass);border-radius:20px;padding:20px}
+aside h2{font:400 22px Georgia,serif}
+aside p{color:var(--mute)}
+#room-list{margin:12px 0}
+#room-list button{width:100%;display:flex;justify-content:space-between;border-radius:10px;margin-bottom:5px;padding:7px 14px}
+.total b{color:var(--accent)}
+
+/* 360° */
+#tour .stage{height:100vh;height:100dvh;background:#171719}
+#pano,#dust{position:absolute;inset:0;width:100%;height:100%}
+#pano{touch-action:none;cursor:grab;transition:opacity .35s}
+#pano:active{cursor:grabbing}
+#pano.loading{opacity:.25}
+#dust,#spots{pointer-events:none}
+#spots{position:absolute;inset:0}
+.spot{position:absolute;transform:translate(-50%,-50%);pointer-events:auto;white-space:nowrap;border-color:var(--accent);animation:float 2.2s ease-in-out infinite}
+.spot::before{content:"➜ ";color:var(--accent)}
+@keyframes float{50%{translate:0 -7px}}
+.caption{position:absolute;left:24px;bottom:84px;text-shadow:0 2px 16px rgba(0,0,0,.95);pointer-events:none}
+.caption h2{font:400 clamp(26px,4vw,50px)/1.1 Georgia,serif}
+.hint{position:absolute;top:calc(var(--head) + 4px);left:50%;transform:translateX(-50%);background:var(--glass);border-radius:99px;padding:4px 16px;font-size:12px;white-space:nowrap;pointer-events:none}
+.full{position:absolute;right:16px;bottom:84px}
+#pano-error{position:absolute;left:0;right:0;top:45%;text-align:center;pointer-events:none}
+#roombar{position:absolute;left:12px;right:12px;bottom:20px}
+
+@media (max-width:800px){
+  :root{--head:104px}
+  header{flex-wrap:wrap;gap:6px;padding:8px 10px}
+  .brand span{display:none}
+  nav{order:3;width:100%}
+  nav button,.cta{padding:6px 12px;font-size:13px}
+  #tower{height:560vh}
+  .intro{left:14px}.intro p{font-size:13px}
+  .switch{right:8px;top:calc(var(--head) + 116px);flex-direction:column}
+  .switch button{padding:4px 10px;font-size:12px}
+  .rail{left:6px;bottom:auto;top:calc(var(--head) + 150px);gap:3px}
+  .rail button{width:28px;height:28px;font-size:12px}
+  .tpanel{left:8px;right:8px;bottom:26px;width:auto;padding:10px}
+  .tblocks{margin-bottom:4px}.tblocks button{padding:3px 12px}
+  .tpanel h2{font-size:19px}
+  #t-units{grid-template-columns:1fr 1fr;gap:6px}
+  .unit{padding:5px 9px}.unit strong{font-size:18px}.unit .side,.pick{display:none}
+  .note{font-size:9px}
+  #plan{padding:var(--head) 8px 16px}
+  .planwrap{grid-template-columns:minmax(0,1fr)}
+  .stage.plan{width:100%}
+  .hint{font-size:10px;max-width:94%;overflow:hidden}
+  .caption{left:12px;bottom:130px}
+  .full{right:10px;bottom:130px;font-size:12px;padding:5px 10px}
+  #roombar{bottom:10px}
+  #roombar button{padding:5px 11px;font-size:13px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
